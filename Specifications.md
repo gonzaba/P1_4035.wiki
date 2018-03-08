@@ -1,9 +1,10 @@
-# Story# 
+# Story
 There is an island where several recent crimes have occurred in a considerable number of its cities. All of those criminal incidents have the common operational mode of criminals forcing their access to private homes while residents are inside the house. Then, they steal money and other valuable property, as well as credit cards, debit cards, while also forcing their victims to reveal the private information needed to use them (passwords, secret numbers, etc.). All those incidents have been reported to last close to 10 minutes each. The police and other security agencies on the island, all part of the island’s security department, are currently actively investigating those crimes, trying to end with them by identifying and arresting their authors. But so far the only clues that they have is that all those crimes follow a similar pattern. Based on that, and based in basic principles of criminal sciences, it is suspected that those crimes are being perpetrated by the  same people, perhaps members of a gang. For each of those criminal incidents, they have the following precise data: 
-The exact location where the crime did occur
-A good approximation of the time when it happened; perhaps within ±5 minutes of the real time
 
-Sergeant Espargata, who is the person leading the investigation has decided to take advantage of modern technology to investigate those crimes and try to capture the perpetrators as fast as possible. For that, she has contacted all the different telephone companies whose wireless services cover at least one of those areas. She has requested, backed by a court order, for each one of them to provide the list of all mobile devices (telephone numbers) that their systems have detected to be in the areas surrounding those locations where the crimes occurred within a small time interval (not longer than 15 minutes) containing the moment of the particular crime. Sergeant Espargata’s approach is to explore all that data to determine all those numbers that are common to all crime scenes. She believes that individuals showing up on all of these locations at a time close to the moment of the crime should be treated as potential suspects of being authors or somehow related to those crimes. 
+1. The exact location where the crime did occur
+2. A good approximation of the time when it happened; perhaps within ±5 minutes of the real time
+
+Sergeant Espargata has contacted all the different telephone companies whose wireless services cover at least one of those areas. She has requested, backed by a court order, for each one of them to provide the list of all mobile devices (telephone numbers) that their systems have detected to be in the areas surrounding those locations where the crimes occurred within a small time interval (not longer than 15 minutes) containing the moment of the particular crime. Sergeant Espargata’s approach is to explore all that data to determine all those numbers that are common to all crime scenes. She believes that individuals showing up on all of these locations at a time close to the moment of the crime should be treated as potential suspects of being authors or somehow related to those crimes. 
 
 An agreement has been made for the names of those companies be kept confidential. Hence, they have identified n companies, and each is given a different pseudonim C0, C1, ... , Cn-1. The crime events are similarly identified as E0, E1, ... , Em-1; where m is the number of crimes under this investigation. Each company is requested to provided m files, hence producing, among all of them, a total of nxm files. Files shall be named in a way that the company generating it, as well as the crime event that it corresponds to, can be extracted from that name. In particular, the file named F_i_j.txt (we shall use Fij for short in the discussion that follows) contains all the telephone numbers that company Ci has generated for the crime event Ej, for 0 ≤ i < n  and 0 ≤ j < m. Some of those files may be empty files because a particular company may not offer coverage on a particular crime location; but it is known that, for any target location, at least one of the companies has full coverage in the area. Those that are not empty contain all the phone numbers that their systems have registered as being in the surrounding area of a particular crime location, in a radius of 1 mile, and at a time that falls within ±12hour from the time when the particular incident occurred. 
 
@@ -35,49 +36,50 @@ You also need to meet the deadline that has been established, which happens to c
 
 Your Preliminary Analysis
 And hence you begin analyzing the four solutions being proposed. In your preliminary analysis, you discover that all the proposed solutions are based on the following specification of a set: the MySet<E> ADT. In all, it is assumed that the generic data type E must always be instantiated to an object data type (a class in Java) that has overwritten the equals method of the Object class. Note: See the announced Git repo at the end of this document for a more recent version of the MySet interface and Java classes implementing it that are described next. 
-public interface MySet<E> extends Iterable<E>, Cloneable { 
-    /** returns the current size of the set **/
-    int size();  
+`public interface MySet<E> extends Iterable<E>, Cloneable { `
+    `/** returns the current size of the set **/`
+    `int size();  `
     
-    /** returns true if set is non-empty; otherwise, it returns false. **/
-    boolean isEmpty(); 
+    `/** returns true if set is non-empty; otherwise, it returns false. **/`
+    `boolean isEmpty(); `
 
-    /** To determine if a given object belongs to the set.
-      @param e the object to test
-      @return true if e is element in the set; false, otherwise. 
-    **/ 
-    boolean contains(E e); 
+    `/** To determine if a given object belongs to the set.`
+      `@param e the object to test`
+      `@return true if e is element in the set; false, otherwise. `
+    `**/ `
+    `boolean contains(E e); `
 
-    /** To remove an element from the set. If the element to remove is not a 
-        member of the set, then this operation has not effect. Otherwise, the
-        specified element is removed from the set. 
-      @param e the element to remove. 
-    **/
-    void remove(E e); 
+    `/** To remove an element from the set. If the element to remove is not a `
+        `member of the set, then this operation has not effect. Otherwise, the`
+        `specified element is removed from the set. `
+      `@param e the element to remove. `
+    `**/`
+    `void remove(E e); `
 
-    /** To add an element to the set. If the specified element is already
-        an element in the set, then this operation has no effect. Otherwise, 
-        the element is added to the set. 
-      @param e the element to add. 
-    **/
-    void add(E e); 
+    `/** To add an element to the set. If the specified element is already`
+        `an element in the set, then this operation has no effect. Otherwise, `
+        `the element is added to the set. `
+      `@param e the element to add. `
+    `**/`
+    `void add(E e); `
 
-    /** Returns an Iterator object through which all the elements of the
-        set can be accessed, one by one, by properly invoking that iterator 
-        methods. 
-    **/ 
-    Iterator<E> iterator(); 
+    `/** Returns an Iterator object through which all the elements of the`
+        `set can be accessed, one by one, by properly invoking that iterator `
+        `methods. `
+    `**/ `
+    `Iterator<E> iterator(); `
     
-    /**
-     * To return a shallow copy of current set. 
-     * @return a shallow copy of this set.
-     * @throws CloneNotSupportedException
-     */
-    Object clone() throws CloneNotSupportedException; 
-}
+    `/**`
+     `* To return a shallow copy of current set. `
+     `* @return a shallow copy of this set.`
+     `* @throws CloneNotSupportedException`
+     `*/`
+    `Object clone() throws CloneNotSupportedException; `
+`}`
 
 You immediately discover that the difference between the solutions proposed by P1 and P2 is in the way in which the set is to be implemented. Based on that, you propose to implement them as classes named Set1 and Set2, respectively. You also want that each class provide the facility for displaying the elements of a set in standard set format; and, for that, you plan to add a toString() method. Also, your design has taken into consideration the desire for code reusability as much as possible; hence your plan is to implement both as subclasses of the following abstract class: 
 
+``
 public abstract class AbstractMySet<E> implements MySet<E> {
    public String toString() { 
 	String s = ""; 
