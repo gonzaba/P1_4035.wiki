@@ -1,16 +1,23 @@
 # Story
-There is an island where several recent crimes have occurred in a considerable number of its cities. All of those criminal incidents have the common operational mode of criminals forcing their access to private homes while residents are inside the house. Then, they steal money and other valuable property, as well as credit cards, debit cards, while also forcing their victims to reveal the private information needed to use them (passwords, secret numbers, etc.). All those incidents have been reported to last close to 10 minutes each. The police and other security agencies on the island, all part of the island’s security department, are currently actively investigating those crimes, trying to end with them by identifying and arresting their authors. But so far the only clues that they have is that all those crimes follow a similar pattern. Based on that, and based in basic principles of criminal sciences, it is suspected that those crimes are being perpetrated by the  same people, perhaps members of a gang. For each of those criminal incidents, they have the following precise data: 
+
+Incidents have been reported to last close to 10 minutes each. For each of those criminal incidents, they have the following precise data: 
 
 1. The exact location where the crime did occur
-2. A good approximation of the time when it happened; perhaps within ±5 minutes of the real time
+2. A good approximation of the time when it happened; perhaps within ±5 minutes of the real-time
 
-Sergeant Espargata has contacted all the different telephone companies whose wireless services cover at least one of those areas. She has requested, backed by a court order, for each one of them to provide the list of all mobile devices (telephone numbers) that their systems have detected to be in the areas surrounding those locations where the crimes occurred within a small time interval (not longer than 15 minutes) containing the moment of the particular crime. Sergeant Espargata’s approach is to explore all that data to determine all those numbers that are common to all crime scenes. She believes that individuals showing up on all of these locations at a time close to the moment of the crime should be treated as potential suspects of being authors or somehow related to those crimes. 
+List of all mobile devices (telephone numbers) that their systems have detected to be in the areas surrounding those locations where the crimes occurred within a small time interval (not longer than 15 minutes) containing the moment of the particular crime. Sergeant Espargata’s approach is to explore all that data to determine all those numbers that are common to all crime scenes. She believes that individuals showing up on all of these locations at a time close to the moment of the crime should be treated as potential suspects of being authors or somehow related to those crimes. 
 
-An agreement has been made for the names of those companies be kept confidential. Hence, they have identified n companies, and each is given a different pseudonim C0, C1, ... , Cn-1. The crime events are similarly identified as E0, E1, ... , Em-1; where m is the number of crimes under this investigation. Each company is requested to provided m files, hence producing, among all of them, a total of nxm files. Files shall be named in a way that the company generating it, as well as the crime event that it corresponds to, can be extracted from that name. In particular, the file named F_i_j.txt (we shall use Fij for short in the discussion that follows) contains all the telephone numbers that company Ci has generated for the crime event Ej, for 0 ≤ i < n  and 0 ≤ j < m. Some of those files may be empty files because a particular company may not offer coverage on a particular crime location; but it is known that, for any target location, at least one of the companies has full coverage in the area. Those that are not empty contain all the phone numbers that their systems have registered as being in the surrounding area of a particular crime location, in a radius of 1 mile, and at a time that falls within ±12hour from the time when the particular incident occurred. 
+An agreement has been made for the names of those companies be kept confidential. Hence, they have identified n companies, and each is given a different pseudonim C0, C1, ... , Cn-1. The crime events are similarly identified as E0, E1, ... , Em-1; where m is the number of crimes under this investigation. Each company is requested to provided m files, hence producing, among all of them, a total of nxm files. 
 
-Mrs. Espargata, who has a degree in Mathematics, has correctly determined that the immediate problem at hand is a problem of finding unions and intersections of sets. Her plan is then to pursue the following approach. 
+Files shall be named in a way that the company generating it, as well as the crime event that it corresponds to, can be extracted from that name. In particular, the file named F_i_j.txt (we shall use Fij for short in the discussion that follows) contains all the telephone numbers that company Ci has generated for the crime event Ej, for 0 ≤ i < n  and 0 ≤ j < m. Some of those files may be empty files because a particular company may not offer coverage on a particular crime location; but it is known that, for any target location, at least one of the companies has full coverage in the area. 
+
+Those that are not empty contain all the phone numbers that their systems have registered as being in the surrounding area of a particular crime location, in a radius of 1 mile, and at a time that falls within ±12hour from the time when the particular incident occurred. 
+
+Mrs. Espargata has correctly determined that the immediate problem at hand is a problem of finding unions and intersections of sets. Her plan is then to pursue the following approach.
+ 
 For each crime event j, construct the set Tj=0i<nFij, for j=0, 1, , m-1.  
 Construct the set T=0j<mTj
+
 Each set Tj is the set formed by all those numbers that are part of the combined data that those companies have provided with respect to crime event Ej. Set T will contain precisely those numbers that were detected in all crime events (the intersection of the Tj’s). 
 
 Since we may be talking of possibly very large sets, she then decides to consult each of the four technical persons that the agency has hired to serve as technical consultants in computing matters, each holding a degree in computer science. For security reasons, their names are also kept confidential; hence, they are simply identified as P1,  P2,  P3, and P4. To solve the problem, each suggests one programmable solution that is different from the others, although perhaps using common ideas or components.
@@ -27,15 +34,18 @@ The solutions by P3 and P4 are based on the following idea:
 Count the number of occurrences of each element in the multiset T0+T1+... + Tm-1. Those elements whose count (frequency) is equal to m are the elements of T.
 The differences between the two solutions by P3 and P4 is in the way in which the elements in the multiset are counted. 
 
-Mrs. Espargata is happy that she can count on several options to solve the problem. But, in addition to having those four solutions implemented, she also wants to choose the one that gives the best performance in terms of execution time: the one that executes faster. And she does not want a theoretical result here, she wants empirical evidence establishing which implemented solution is the best option to use. Because of policies of the security department, the final solution must be written in Java. Unfortunately, none of those four consultants know that computer language, and there is no time for them to learn it now. 
+But, in addition to having those four solutions implemented, she also wants to choose the one that gives the best performance in terms of execution time: the one that executes faster. 
 
-Now is the moment when you become an actor in this story. As simple as this, you will implement a Java application that includes the following: 
+As simple as this, you will implement a Java application that includes the following: 
+
 An implementation of each of the four strategies to solve the problem. Those implementations will be part of the same Eclipse project and they all share whatever code is possible to share without altering the essential features of each proposed solution. 
 An implementation of an experimentation framework which allows to empirically test each of the four solutions and get execution time data that will eventually be used to decide which of the four is a faster solution. This will be also part of the same Eclipse project. 
 You also need to meet the deadline that has been established, which happens to coincide with the deadline for this project. We shall talk about that later in this document.
 
 Your Preliminary Analysis
+
 And hence you begin analyzing the four solutions being proposed. In your preliminary analysis, you discover that all the proposed solutions are based on the following specification of a set: the MySet<E> ADT. In all, it is assumed that the generic data type E must always be instantiated to an object data type (a class in Java) that has overwritten the equals method of the Object class. Note: See the announced Git repo at the end of this document for a more recent version of the MySet interface and Java classes implementing it that are described next. 
+
 `public interface MySet<E> extends Iterable<E>, Cloneable { `
     `/** returns the current size of the set **/`
     `int size();  `
@@ -79,105 +89,107 @@ And hence you begin analyzing the four solutions being proposed. In your prelimi
 
 You immediately discover that the difference between the solutions proposed by P1 and P2 is in the way in which the set is to be implemented. Based on that, you propose to implement them as classes named Set1 and Set2, respectively. You also want that each class provide the facility for displaying the elements of a set in standard set format; and, for that, you plan to add a toString() method. Also, your design has taken into consideration the desire for code reusability as much as possible; hence your plan is to implement both as subclasses of the following abstract class: 
 
-``
-public abstract class AbstractMySet<E> implements MySet<E> {
-   public String toString() { 
-	String s = ""; 
-	int count = 0; 
-	for (E e : this) {
-		count++; 
-		if (count > 1) 
-			s += ", " + e; 
-		else
-			s = "{" + e; 
-	}
-	return s + "}"; 
-   }
-   public abstract Object clone()  throws CloneNotSupportedException; 
-}
+
+`public abstract class AbstractMySet<E> implements MySet<E> {`
+   `public String toString() { `
+	`String s = ""; `
+	`int count = 0; `
+	`for (E e : this) {`
+		`count++; `
+		`if (count > 1) `
+			`s += ", " + e; `
+		`else`
+			`s = "{" + e; `
+	`}`
+	`return s + "}"; `
+   `}`
+   `public abstract Object clone()  throws CloneNotSupportedException; `
+`}`
 
 You then remembered that you have already seen the implementation of these two classes in lectures for the data structures course.  Hence, the essential part of the solutions by P1 and P2  can be summarized as in the following discussion. 
 
 Solution by P1
 The solution given by P1 is fundamentally based on an implementation of the MySet ADT using a List object to store the elements of the set instance a any moment. Elements in that internal list are stored in any order; that is, the order is not important. More specifically, that internal list is implemented using ArrayList<E>, and from the ideas shared by  P1, you have decided to use class Set1 that was studied in the course: 
 
-public class Set1<E> extends AbstractMySet<E> { 
-   private ArrayList<E> elements; 
-   public Set1() { 
-       elements = new ArrayList<>(); 
-   }
-   public int size() { return elements.size(); } 
-   public boolean isEmpty() { return elements.isEmpty(); } 
-   public boolean contains(E e) { 
-      int i = find(e);    // sequential search for e in list elements
-      return i >= 0; 
-   } 
-   public void add(E e) { 
-      if (find(e) == -1) 
-         elements.add(e); 
-   } 
-   public void remove(E e) { 
-      int i = find(e); 
-      if (i == -1) return; 
-      int last = elements.size() - 1;
-      if (i < last) 
-         elements.set(i, elements.get(last)); 
-      elements.remove(last); 
-   } 
-   private int find(E e) { 
-      for (int i=0; i<elements.size(); i++) 
-          if (elements.get(i).equals(e))
-             return i;     // e found at position i of list elements
-      return -1;   // e is not found in the set
-   } 
-   public Iterator<E> iterator() { 
-      return elements.iterator(); 
-   } 
-}  
+`public class Set1<E> extends AbstractMySet<E> { `
+   `private ArrayList<E> elements; `
+   `public Set1() { `
+       `elements = new ArrayList<>(); `
+   `}`
+   `public int size() { return elements.size(); } `
+   `public boolean isEmpty() { return elements.isEmpty(); } `
+   `public boolean contains(E e) { `
+      `int i = find(e);    // sequential search for e in list elements`
+      `return i >= 0; `
+   `} `
+   `public void add(E e) { `
+      `if (find(e) == -1) `
+         `elements.add(e); `
+   `} `
+   `public void remove(E e) { `
+      `int i = find(e); `
+      `if (i == -1) return; `
+      `int last = elements.size() - 1;`
+      `if (i < last) `
+         `elements.set(i, elements.get(last)); `
+      `elements.remove(last); `
+   `} `
+   `private int find(E e) { `
+      `for (int i=0; i<elements.size(); i++) `
+          `if (elements.get(i).equals(e))`
+             `return i;     // e found at position i of list elements`
+      `return -1;   // e is not found in the set`
+   `} `
+   `public Iterator<E> iterator() { `
+      `return elements.iterator(); `
+   `} `
+`}  `
 
 
 Solution by P2
 The alternative presented by P2 to implement the MySet ADT is based on a Java class named: HashMap<K, V>. See a partial description of the HashMap<K, V> class at the end of this document. For more information, access the official web page for Java documentation. In particular, you have discovered that his idea can be implemented by class Set2 as was studied in the course. 
-public class Set2<E> extends AbstractMySet<E> { 
-   private HashMap<E, E> elements; 
-   public Set2() { 
-       elements = new HashMap<>(); 
-   }
-   public int size() { return elements.size(); } 
-   public boolean isEmpty() { return elements.isEmpty(); } 
-   public boolean contains(E e) { 
-      return elements.containsValue(e);  
-   } 
-   public void add(E e) { 
-      elements.put(e, e);  
-   } 
-   public void remove(E e) { 
-      elements.remove(e); 
-   } 
-   public Iterator<E> iterator() {   
-      return elements.keySet().iterator(); 
-   }  
-}  
+
+`public class Set2<E> extends AbstractMySet<E> { `
+   `private HashMap<E, E> elements; `
+   `public Set2() { `
+       `elements = new HashMap<>(); `
+   `}`
+   `public int size() { return elements.size(); } `
+   `public boolean isEmpty() { return elements.isEmpty(); } `
+   `public boolean contains(E e) { `
+      `return elements.containsValue(e);  `
+   `} `
+   `public void add(E e) { `
+      `elements.put(e, e);  `
+   `} `
+   `public void remove(E e) { `
+      `elements.remove(e); `
+   `} `
+   `public Iterator<E> iterator() {   `
+      `return elements.keySet().iterator(); `
+   `}  `
+`}  `
 
 
 In the solutions by P3 and P4, you discover that, wherever a set is needed, both use the same implementations that was also implemented by P2, that is: Set2. However, these two solutions differ from each other in the way in which each count the frequency of elements in the multiset T0+T1+... + Tm-1.They both use a list (ArrayList<Integer>) named allElements =  T0+T1+... + Tm-1.
 
 Solution by P3
 The solution given by P3 is based on the following idea to fill a set T (the variable t in the code that follows), which is initially empty, with all those elements in list allElements which appear m times (whose frequency is m). 
-allElements.sort(null);
-MySet2<Integer> t = new Set2<>(); 
-Integer e = allElements.get(0);
-Integer c = 1;
-for (int i=1; i<=allElements.size(); i++) {
-      if (i < allElements.size() && allElements.get(i).equals(e)) 
-          c++;
-      else { 
-          if (c == m) 
-             t.add(e);    // m is as in the previous discussion
-          e = allElements.get(i); 
-          c = 1; 
-      } 
-}
+
+`allElements.sort(null);`
+`MySet2<Integer> t = new Set2<>(); `
+`Integer e = allElements.get(0);`
+`Integer c = 1;`
+`for (int i=1; i<=allElements.size(); i++) {`
+      `if (i < allElements.size() && allElements.get(i).equals(e)) `
+          `c++;`
+      `else { `
+          `if (c == m) `
+             `t.add(e);    // m is as in the previous discussion`
+          `e = allElements.get(i); `
+          `c = 1; `
+      `} `
+`}`
 
 Solution by P4
 The solution given by P4 is based on using the HashMap<Integer, Integer> to count the frequency of the elements in allElements. The essential part of the algorithm is resembled in the following piece of Java code:
@@ -402,12 +414,9 @@ WORKING TEAMS: In this project, you will be allowed to work individually or in t
 
 USE OF JAVA CLASSES: You are not allowed to use classes that Java may provide and which implement the Set ADT since here the idea is to explore the implementations that are being described. Of course, you can use the HashMap class wherever needed as per the specifications given. Any other Java class that you use must be fully understood by you, and you must be ready to answer questions that the grader may have about those classes.
 
-Deadline and Submission Guidelines
-There will be three specific deadlines for this project as described next. Only one submission per team. Not complying with these precise instructions will cause, in the best case, reduction of point from your final score in the project. In some instances, as explained, it may cause your project to be considered as not submitted. Note that these penalties are easy to be avoided, just follow the instructions. 
-To declare your team (if you are part of a team)
-Friday, March 2, 2018
-By email to your lab instructor, teammate, and me.
-Subject: P1_IC4035-4020 Team Declaration 
+# Deadline and Submission Guidelines
+
+Only one submission per team.
 To submit your design (PDFs files)
 Sunday, March 11, 2018
 By email to your lab instructor, teammate, and me.
@@ -436,103 +445,9 @@ Your code should include at least the proper documentation for its classes and m
 
 Once your zip file is ready, please, send it (as an attachment) by email to your lab instructor, to me, and to your teammate.  You must send such email from your student account in upr.edu. Emails from other sources will not be considered. Use the following subject on your email: P1_IC4035-4020 Final Submission.  USING ANY SUBJECT DIFFERENT FROM THIS, WILL MAKE YOUR PROJECT TO BE CONSIDERED AS NOT SUBMITTED. 
 
-Please, send that email to the lab instructor for the student whose number is part of the name of the file as per the above guidelines. In case you don’t remember, their email addresses are: 
+
 David Riquelme -  david.riquelme1@upr.edu
-Herbert Pérez Avilés - herbert.perez@upr.edu
-Kelvin R. Roche Rivera - kelvin.roche@upr.edu
-Anatoliy Potapchuk  - anatoliy.potapchuk@upr.edu
-
-Failing to comply with instructions for submission may cause deduction of points in your final grade or for the project to be considered as not submitted. Projects submitted after the specified deadline (day and time) will be considered as not submitted and therefore shall not be graded. 
-
-
-Shared Project Files
-I have created a public Git repository where you can find some useful classes for this project. Click here to access that repository. You can freely use whatever you find there. 
-
-Let us know if you find any problem. 
-
-General Idea Of How Are We Going To Grade Your Project
-Grading of this project takes into consideration all the following: (this may not be complete)
-Instructions are followed - Includes what to submit, deadlines, how to submit,, ...
-Design
-If README file is well-written and details there properly describe how to execute each of the two main classes as per the specifications given, ...
-Coding style - Verify readability of code, documentation of essential parts, if files have names of authors, etc. 
-If the expected code for two specified parts is provided.
-If execution can be done from the command prompt as specified. 
-If execution of Part 1 works correctly, assuming correct input. For this, we will use several input cases for which the final result is known. Your program will be tested based on those and partial scores will be added as tests are passed. A test is passed if output is as expected. 
-If the execution of Part 2 generates experimental data that matches expected results. 
-If the Google sheet that is shared by the student (or team) is a reasonable output for the particular solution submitted for that experimentation part. 
-
-
-STILL WORKING ON THIS...
 
 
 
 
-HashMap Class
-The following is part of its official description (copied from the official Java web page).
-
-Class HashMap<K,V>
-java.lang.Object
-java.util.AbstractMap<K,V>
-java.util.HashMap<K,V>
-Type Parameters:
-    K - the type of keys maintained by this map
-    V - the type of mapped values
-
-public class HashMap<K,V>
-extends AbstractMap<K,V>
-implements Map<K,V>, Cloneable, Serializable
-Hash table based implementation of the Map interface. This implementation provides all of the optional map operations, and permits null values and the null key. (The HashMap class is roughly equivalent to Hashtable, except that it is unsynchronized and permits nulls.) This class makes no guarantees as to the order of the map; in particular, it does not guarantee that the order will remain constant over time.
-
-This implementation provides constant-time performance for the basic operations (get and put), assuming the hash function disperses the elements properly among the buckets. Iteration over collection views requires time proportional to the "capacity" of the HashMap instance (the number of buckets) plus its size (the number of key-value mappings). Thus, it's very important not to set the initial capacity too high (or the load factor too low) if iteration performance is important.
-
-An instance of HashMap has two parameters that affect its performance: initial capacity and load factor. The capacity is the number of buckets in the hash table, and the initial capacity is simply the capacity at the time the hash table is created. The load factor is a measure of how full the hash table is allowed to get before its capacity is automatically increased. When the number of entries in the hash table exceeds the product of the load factor and the current capacity, the hash table is rehashed (that is, internal data structures are rebuilt) so that the hash table has approximately twice the number of buckets.
-
-As a general rule, the default load factor (.75) offers a good tradeoff between time and space costs. Higher values decrease the space overhead but increase the lookup cost (reflected in most of the operations of the HashMap class, including get and put). The expected number of entries in the map and its load factor should be taken into account when setting its initial capacity, so as to minimize the number of rehash operations. If the initial capacity is greater than the maximum number of entries divided by the load factor, no rehash operations will ever occur.
-
-If many mappings are to be stored in a HashMap instance, creating it with a sufficiently large capacity will allow the mappings to be stored more efficiently than letting it perform automatic rehashing as needed to grow the table. Note that using many keys with the same hashCode() is a sure way to slow down performance of any hash table. To ameliorate impact, when keys are Comparable, this class may use comparison order among keys to help break ties.
-...
-The iterators returned by all of this class's "collection view methods" are fail-fast: if the map is structurally modified at any time after the iterator is created, in any way except through the iterator's own remove method, the iterator will throw a ConcurrentModificationException. Thus, in the face of concurrent modification, the iterator fails quickly and cleanly, rather than risking arbitrary, non-deterministic behavior at an undetermined time in the future.
-...
-
-(The following is summary of selected constructors and methods...)
-
-Constructor Summary
-HashMap() - Constructs an empty HashMap with the default initial capacity (16) and the default load factor (0.75).
-HashMap(int initialCapacity) - Constructs an empty HashMap with the specified initial capacity and the default load factor (0.75).
-HashMap(int initialCapacity, float loadFactor) - Constructs an empty HashMap with the specified initial capacity and load factor.
- 
-Public Methods Summary
-Return Type
-Method and Description
-void
-clear() - Removes all of the mappings from this map.
-Object
-clone() - Returns a shallow copy of this HashMap instance: the keys and values themselves are not cloned.
-boolean
-containsKey(Object key) - Returns true if this map contains a mapping for the specified key.
-boolean
-containsValue(Object value) - Returns true if this map maps one or more keys to the specified value.
-Set<Map.Entry<K,V>>
-entrySet() - Returns a Set view of the mappings contained in this map. [NOTE ADDED: The important thing for now, with regards to this method, is that the collection it returns is Iterable<Entry<K,V>>; hence, through it we can iterate over all the entries in the map using a for each loop: for (Map.Entry<K,V> e : map.entrySet()) ...]
-V
-get(Object key) - Returns the value to which the specified key is mapped, or null if this map contains no mapping for the key.
-V
-getOrDefault(Object key, V defaultValue) - Returns the value to which the specified key is mapped, or defaultValue if this map contains no mapping for the key.
-boolean
-isEmpty() - Returns true if this map contains no key-value mappings.
-Set<K>
-keySet() - Returns a Set view of the keys contained in this map.[NOTE ADDED: The important thing for now, with regards to this method, is that the collection it returns is Iterable<K>; hence, through it we can iterate over all the entries in the map using a for each loop: 
-for (K key : map.keySet()) ...]
-
-
-V
-put(K key, V value) - Associates the specified value with the specified key in this map.
-V
-remove(Object key) - Removes the mapping for the specified key from this map if present.
-int
-size() - Returns the number of key-value mappings in this map.
-
-
-
-End
